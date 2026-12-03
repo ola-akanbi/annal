@@ -47,3 +47,6 @@ next-env.d.ts
 # Local env, tool scratch
 !.env.example
 .playwright-mcp/
+
+# personal Claude Code notes, never committed
+CLAUDE.local.md
