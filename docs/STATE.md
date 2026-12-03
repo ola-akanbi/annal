@@ -1,5 +1,5 @@
 # State
-_Last verified: 2026-12-03 13:10 UTC at 689c19b_
+_Last verified: 2026-12-03 13:20 UTC at 4bdef1c_
 
 **Thesis:** One income book for every chain you're paid on. Every line is copied from the payment's own log, and links back to it. (Copy near it names Ethereum, Base and Unichain Sepolia.)
 **Milestone:** M5 · Submitted on DoraHacks 2026-11-21 (deadline 2026-12-05 20:00 UTC). · Results: not announced.
@@ -40,5 +40,7 @@ _Last verified: 2026-12-03 13:10 UTC at 689c19b_
 - This machine's terminal can't reach Vercel's IPs; production checks run through the browser.
 
 ## Where things are
+- Freeze: demo path frozen from 2026-12-03 20:00 UTC; only evidence, copy and reliability fixes.
 - Submission draft: `internal/SUBMISSION.md` · benchmark: `internal/benchmarks/2026-11-21-7ca9898.md` · film source: `internal/film/` (shoot, compose, sfx, score, render; `FILM_CHROME` = Playwright's headless shell).
-- Latest decisions: D-011 (CI manual, source verified), D-012 (UI pass), D-013 (benchmark fixes, hero leads with the job, not-doing list).
+- Latest decisions: D-012 (UI pass), D-013 (benchmark fixes, hero leads with the job, not-doing list), D-014 (text-only readers see every hop; CLAUDE.md trimmed).
+- Personal Claude Code notes: `CLAUDE.local.md` (gitignored).

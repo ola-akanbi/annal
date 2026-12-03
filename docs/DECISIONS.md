@@ -106,3 +106,8 @@ Append-only. To change a decision, add a new entry that supersedes it.
 - Not doing: stateful reactive decisions (Cron statement close, sweeps) or a minimum-amount filter, because either needs a redeploy that invalidates every hash, the film and E-002…E-012; an owner-binding signature (new feature on the demo path; the limit is stated); WalletConnect or a look-up-any-address box (any book URL already works); moving CLAUDE.md/.claude/.impeccable out of the root; rewriting commit messages that mention judges in passing.
 **Consequences:** The film's first chapter was re-shot on the new hero (https://youtu.be/Hb0ndXJAirs). The book page still scrolls 13 px sideways at 320 px; clean from 360.
 
+## D-014 · Text-only readers see every hop; CLAUDE.md keeps only its imports · 2026-12-03 · accepted · project lead
+**Context:** Asked whether an AI judge reading text alone would find what it needs. Raw HTML showed "0 of 3 checked" (the receipt check runs in the browser) and only the origin hop per line. CLAUDE.md exposed personal workflow notes and local paths.
+**Decision:** The book page server-renders each newest-12 line's Lasna and callback hashes as print-only text, and says "Checking N lines…" until the browser check finishes. CLAUDE.md holds only `@AGENTS.md` and `@docs/STATE.md`; workflow and effort notes move to the gitignored `CLAUDE.local.md`. Older history is not rewritten.
+**Consequences:** First render of a long book does up to 12 cached trail lookups.
+
