@@ -33,7 +33,7 @@ export const SOURCES: readonly Source[] = [
     short: "Ethereum",
     usdc: "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
     rpc: "https://ethereum-sepolia-rpc.publicnode.com",
-    checkRpcs: ["https://1rpc.io/sepolia", "https://eth-sepolia.blockscout.com/api/eth-rpc", "https://ethereum-sepolia-rpc.publicnode.com"],
+    checkRpcs: ["https://eth-sepolia.blockscout.com/api/eth-rpc", "https://1rpc.io/sepolia", "https://ethereum-sepolia-rpc.publicnode.com"],
     explorer: "https://sepolia.etherscan.io",
     blockscout: "https://eth-sepolia.blockscout.com",
   },
