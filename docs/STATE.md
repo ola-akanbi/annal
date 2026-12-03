@@ -1,5 +1,5 @@
 # State
-_Last verified: 2026-11-21 15:35 UTC at efdbae7_
+_Last verified: 2026-12-03 13:10 UTC at 689c19b_
 
 **Thesis:** One income book for every chain you're paid on. Every line is copied from the payment's own log, and links back to it. (Copy near it names Ethereum, Base and Unichain Sepolia.)
 **Milestone:** M5 · Submitted on DoraHacks 2026-11-21 (deadline 2026-12-05 20:00 UTC). · Results: not announced.
@@ -18,6 +18,7 @@ _Last verified: 2026-11-21 15:35 UTC at efdbae7_
 | App in production: job-first hero, statement pages, in-browser receipt check across fallback RPCs (demo book 3/3), link previews, app icon, no sideways scroll at 360–1440 | headless browser on production, console clean | E-013, E-014 |
 | README is the proof surface; every factual sentence has a verified claims row (C-1…C-10) | links 200; verify block verbatim; clean-clone `forge test` 21 passed | E-014 |
 | Submission film 2:29.8, real transactions on camera, own score and effects, exact captions | contact sheet, 0 silences, plays logged out | E-012, E-014 |
+| Book page raw HTML (no JavaScript) carries every hop: origin, Lasna and Base callback tx per line (newest 12), and says "Checking N lines…" instead of "0 of N checked" before the browser check | production raw HTML read 2026-12-03 | commit 689c19b |
 | Gate: lint (0 warnings), typecheck, build, forge fmt/lint/build, 21 tests | `npm run gate` | every commit today |
 
 ## Deployed
@@ -36,7 +37,6 @@ _Last verified: 2026-11-21 15:35 UTC at efdbae7_
 - Basescan (Etherscan) shows AnnalBook unverified (needs an API key); links use Blockscout instead.
 - The book page scrolls 13 px sideways at 320 px wide (the dot-matrix total); clean from 360.
 - Anyone can open a book, and zero-value USDC transfers to a watched wallet cost the shared watcher (C-10, from source; not exercised on-chain).
-- Captions attached to the new video: unverified (the project lead's step).
 - This machine's terminal can't reach Vercel's IPs; production checks run through the browser.
 
 ## Where things are
