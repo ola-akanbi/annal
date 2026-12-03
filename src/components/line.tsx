@@ -3,7 +3,7 @@
 import { ArrowUpRightIcon, CaretDownIcon, CheckIcon, DotsThreeIcon, MinusIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import { BOOK, REACTIVE, sourceByChainId, txUrl } from "@/lib/annal";
-import type { BookLine } from "@/lib/book";
+import type { BookLine, LineTrail } from "@/lib/book";
 import type { CheckState } from "@/lib/check";
 import { formatDate, formatTime, formatUsdc, iso, lineNumber, shortHex } from "@/lib/format";
 import { CopyButton } from "./copy-button";
@@ -44,6 +44,7 @@ function TxLink({ explorer, hash, label }: { explorer: string; hash: string; lab
 }
 
 export function Line({
+  trail: serverTrail,
   owner,
   line,
   decimals,
@@ -55,6 +56,8 @@ export function Line({
   onActivate,
   shade,
 }: {
+  /** The line's trail as the server read it, so the HTML carries every hop without JavaScript. */
+  trail?: LineTrail;
   owner: string;
   line: BookLine;
   decimals: number;
@@ -116,6 +119,8 @@ export function Line({
           </span>
           <span className="line-sub print-only">
             {chainName} tx {line.originTxHash} · log #{line.logIndex}
+            {serverTrail?.reactiveTx && <> · read on Lasna in tx {serverTrail.reactiveTx}</>}
+            {serverTrail?.callbackTx && <> · written on {BOOK.name} in tx {serverTrail.callbackTx}</>}
           </span>
         </span>
         <span className="amount">{formatUsdc(line.amount, decimals)}</span>

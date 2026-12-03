@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRightIcon, PrinterIcon, SealCheckIcon, ShieldCheckIcon, TimerIcon, WarningIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { BOOK, DEMO_BOOK, REACTIVE, SAME_ADDRESS_NOTE, SOURCES, addressUrl } from "@/lib/annal";
-import type { BookLine, BookState } from "@/lib/book";
+import type { BookLine, BookState, LineTrail } from "@/lib/book";
 import { formatDate, formatTime, formatUsdc, shortHex } from "@/lib/format";
 import { ChainSplit } from "./chain-split";
 import { CopyButton } from "./copy-button";
@@ -55,7 +55,18 @@ function medianDelay(lines: BookLine[]): number | null {
   return xs.length % 2 ? xs[m] : Math.round((xs[m - 1] + xs[m]) / 2);
 }
 
-export function BookView({ initial, demo, fast }: { initial: BookState; demo: boolean; fast: boolean }) {
+export function BookView({
+  initial,
+  demo,
+  fast,
+  trails = {},
+}: {
+  initial: BookState;
+  demo: boolean;
+  fast: boolean;
+  /** Server-read trails, by line index, so the first HTML carries every hop. */
+  trails?: Record<number, LineTrail>;
+}) {
   const { book, fresh, readError } = useLiveBook(initial, fast);
   const checks = useReceiptChecks(book);
   const opening = fast && book.openedAt === 0;
@@ -65,6 +76,7 @@ export function BookView({ initial, demo, fast }: { initial: BookState; demo: bo
   const newest = book.lines.reduce<BookLine | undefined>((a, l) => (!a || l.index > a.index ? l : a), undefined);
   const verified = Object.values(checks).filter((c) => c.state === "checked").length;
   const mismatches = Object.values(checks).filter((c) => c.state === "mismatch").length;
+  const checksDone = book.lines.length > 0 && book.lines.every((l) => checks[l.index] && checks[l.index]!.state !== "checking");
   const med = medianDelay(book.lines);
   const opened = book.openedAt > 0;
   const summary = opening ? "Opening this book: the transaction is sent, and Base Sepolia shows it within seconds." : bookSummary(book, isDemo);
@@ -123,7 +135,8 @@ export function BookView({ initial, demo, fast }: { initial: BookState; demo: bo
                   Verified here
                 </dt>
                 <dd>
-                  <DotNumber className="dotnum" value={verified} />
+                  {/* Before the browser's checks finish (or with no JavaScript) this says so, not 0. */}
+                  {checksDone ? <DotNumber className="dotnum" value={verified} /> : <span className="dotnum" aria-label="checking">–</span>}
                   <small>/ {book.lines.length}</small>
                 </dd>
               </div>
@@ -179,7 +192,7 @@ export function BookView({ initial, demo, fast }: { initial: BookState; demo: bo
 
           <div className="press">
             <PrinterHead watch={watch} block={book.block} />
-            <Roll book={book} opening={opening} fresh={fresh} readError={readError} checks={checks} selected={selected} onSelect={setPicked} />
+            <Roll book={book} opening={opening} trails={trails} fresh={fresh} readError={readError} checks={checks} selected={selected} onSelect={setPicked} />
           </div>
 
           <aside className="rail rail-right notes" aria-label="How to trust it">

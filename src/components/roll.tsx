@@ -4,7 +4,7 @@ import { ArrowsInLineVerticalIcon, ArrowsOutLineVerticalIcon, SealCheckIcon } fr
 import { AnimatePresence, LayoutGroup } from "motion/react";
 import { useMemo, useState } from "react";
 import { BOOK, SOURCES, addressUrl, type SourceKey } from "@/lib/annal";
-import type { BookState } from "@/lib/book";
+import type { BookState, LineTrail } from "@/lib/book";
 import type { CheckState } from "@/lib/check";
 import { decimalsFor, formatDate, formatTime, formatUsdc, iso, shortHex } from "@/lib/format";
 import site from "@/lib/site.json";
@@ -20,6 +20,7 @@ type Filter = "all" | SourceKey;
 export function Roll({
   book,
   opening = false,
+  trails = {},
   fresh,
   readError,
   checks,
@@ -29,6 +30,8 @@ export function Roll({
   book: BookState;
   /** The owner just sent open(); the chain read may lag it by a few seconds. */
   opening?: boolean;
+  /** Server-read trails by line index (origin → Lasna → callback), printed into the HTML. */
+  trails?: Record<number, LineTrail>;
   /** Line indexes that arrived since the page loaded: they feed out of the printer. */
   fresh: ReadonlySet<number>;
   readError: string | null;
@@ -58,6 +61,7 @@ export function Roll({
   const watch: WatchState = watchState(book, opening);
   const newestIndex = newestFirst[0]?.index;
   const allChecked = book.lines.length > 0 && checkedCount === book.lines.length;
+  const checksDone = book.lines.length > 0 && book.lines.every((l) => checks[l.index] && checks[l.index]!.state !== "checking");
   const opened = book.openedAt > 0;
   const period = useMemo(() => {
     if (book.lines.length === 0) return null;
@@ -168,6 +172,7 @@ export function Roll({
                 {visible.map((l, i) => (
                   <Line
                     key={l.index}
+                    trail={trails[l.index]}
                     owner={book.owner}
                     line={l}
                     decimals={decimals}
@@ -239,7 +244,9 @@ export function Roll({
             {book.lines.length} {book.lines.length === 1 ? "line" : "lines"} ·{" "}
             {book.lines.length === 0
               ? "nothing to check yet"
-              : `${checkedCount} of ${book.lines.length} checked against the origin chain from your browser`}
+              : checksDone
+                ? `${checkedCount} of ${book.lines.length} checked against the origin chain from your browser`
+                : `Checking ${book.lines.length} ${book.lines.length === 1 ? "line" : "lines"} against ${book.lines.length === 1 ? "its origin chain" : "their origin chains"} in your browser…`}
           </p>
           <p>
             {site.thesis} Reactive Network does the copying, on{" "}
