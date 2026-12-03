@@ -95,4 +95,4 @@ Both Annal contracts sit at the same address because each was the deployer's fir
 - **Basescan answers 403 to automated clients, even headless Chrome** (Cloudflare). Base Sepolia links use `base-sepolia.blockscout.com`, which serves tx and verified source to anyone.
 - **Blockscout tx pages carry Google ad iframes**; filming them needs the ad networks blocked.
 - **ElevenLabs:** text-to-speech, forced alignment and sound effects work on the account the film uses; the Music API returns 402 `paid_plan_required` on it. The film's score is synthesised in code instead (`internal/film/scripts/compose.ts`).
-
+- **1rpc.io/sepolia is intermittent** (2026-12-03): 502 without CORS headers on some requests, which a browser reports as a CORS error. Blockscout's `eth-sepolia.blockscout.com/api/eth-rpc` answered 3/3 with CORS, so it goes first in `checkRpcs` (commit 1c62b3f).
